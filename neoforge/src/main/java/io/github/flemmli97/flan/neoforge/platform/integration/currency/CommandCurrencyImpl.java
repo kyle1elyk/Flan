@@ -13,6 +13,7 @@ import net.minecraft.server.level.ServerPlayer;
 
 import java.util.UUID;
 import java.util.function.Consumer;
+/*
 
 public class CommandCurrencyImpl implements CommandCurrency {
 
@@ -69,3 +70,4 @@ public class CommandCurrencyImpl implements CommandCurrency {
         return false;
     }
 }
+*/

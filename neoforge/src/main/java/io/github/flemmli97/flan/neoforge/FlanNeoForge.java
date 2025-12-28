@@ -24,7 +24,7 @@ public class FlanNeoForge {
 
     public FlanNeoForge() {
         Flan.ftbRanks = ModList.get().isLoaded("ftbranks");
-        Flan.diceMCMoneySign = ModList.get().isLoaded("dicemcmm");
+//        Flan.diceMCMoneySign = ModList.get().isLoaded("dicemcmm");
         Flan.ftbChunks = ModList.get().isLoaded("ftbchunks");
         Flan.mineColonies = ModList.get().isLoaded("minecolonies");
         Flan.impactor = ModList.get().isLoaded("impactor");
@@ -66,7 +66,7 @@ public class FlanNeoForge {
     }
 
     public void addReloadListener(AddServerReloadListenersEvent event) {
-        event.addListener(PermissionManager.ID.location(), PermissionManager.create(event.getServerResources().getRegistryLookup()));
-        event.addListener(InteractionOverrideManager.ID.location(), InteractionOverrideManager.create(event.getServerResources().getRegistryLookup()));
+        event.addListener(PermissionManager.ID.identifier(), PermissionManager.create(event.getServerResources().getRegistryLookup()));
+        event.addListener(InteractionOverrideManager.ID.identifier(), InteractionOverrideManager.create(event.getServerResources().getRegistryLookup()));
     }
 }

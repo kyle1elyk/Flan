@@ -5,6 +5,7 @@ import io.github.flemmli97.flan.Flan;
 import io.github.flemmli97.flan.config.ConfigHandler;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.permissions.Permissions;
 
 public interface PermissionNodeHandler {
 
@@ -65,14 +66,14 @@ public interface PermissionNodeHandler {
 
     default boolean perm(CommandSourceStack src, String perm, boolean adminCmd) {
         if (!Flan.ftbRanks || !(src.getEntity() instanceof ServerPlayer player))
-            return !adminCmd || src.hasPermission(ConfigHandler.CONFIG.permissionLevel);
-        return FTBRanksAPI.getPermissionValue(player, perm).asBoolean().orElse(!adminCmd || player.hasPermissions(ConfigHandler.CONFIG.permissionLevel));
+            return !adminCmd || src.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
+        return FTBRanksAPI.getPermissionValue(player, perm).asBoolean().orElse(!adminCmd || player.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER));
     }
 
     default boolean perm(ServerPlayer src, String perm, boolean adminCmd) {
         if (!Flan.ftbRanks)
-            return !adminCmd || src.hasPermissions(ConfigHandler.CONFIG.permissionLevel);
-        return FTBRanksAPI.getPermissionValue(src, perm).asBoolean().orElse(!adminCmd || src.hasPermissions(ConfigHandler.CONFIG.permissionLevel));
+            return !adminCmd || src.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
+        return FTBRanksAPI.getPermissionValue(src, perm).asBoolean().orElse(!adminCmd || src.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER));
     }
 
     default boolean permBelowEqVal(ServerPlayer src, String perm, int val, int fallback) {
